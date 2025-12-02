@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sapê Imóveis – Avaliação e Captação de Imóveis</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      color: #333;
+    }
+    header {
+      background: #000;
+      padding: 20px;
+      text-align: center;
+    }
+    header img {
+      max-width: 180px;
+    }
+    .hero {
+      background: #d2b48c;
+      padding: 60px 20px;
+      text-align: center;
+      color: #fff;
+    }
+    .hero h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 18px;
+      max-width: 600px;
+      margin: auto;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    form label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: bold;
+    }
+    form input, form textarea, form select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    form button {
+      background: #000;
+      color: #fff;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    form button:hover {
+      opacity: .8;
+    }
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #000;
+      color: #fff;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo_sape.png" alt="Sapê Imóveis" />
+  </header>
+
+  <section class="hero">
+    <h1>Avaliação Gratuita do Seu Imóvel</h1>
+    <p>Preencha o formulário abaixo e a equipe da Sapê Imóveis entrará em contato com você rapidamente.</p>
+  </section>
+
+  <div class="container">
+    <h2>Informações do Imóvel</h2>
+    <form onsubmit="enviarWhatsApp(event)">
+      <label>Endereço completo</label>
+      <input type="text" placeholder="Rua, número, bairro, cidade" />
+
+      <label>Metragem aproximada</label>
+      <input type="text" placeholder="Ex: 90m²" />
+
+      <label>Número de quartos</label>
+      <input type="number" />
+
+      <label>Banheiros</label>
+      <input type="number" />
+
+      <label>Vagas de garagem</label>
+      <input type="number" />
+
+      <label>Valor desejado</label>
+      <input type="text" placeholder="Ex: R$ 350.000" />
+
+      <h2>Seus Dados</h2>
+
+      <label>Nome completo</label>
+      <input type="text" />
+
+      <label>Telefone</label>
+      <input type="text" placeholder="(31) 9...." />
+
+      <label>Observações adicionais</label>
+      <textarea rows="4"></textarea>
+
+      <button type="submit">Enviar solicitação</button>
+    </form>
+  </div>
+
+  <footer>
+    Sapê Imóveis – Av. Santa Terezinha, 1160 — Belo Horizonte/MG
+  </footer>
+<script>
+function enviarWhatsApp(e){
+  e.preventDefault();
+  const endereco = document.querySelector('input[placeholder="Rua, número, bairro, cidade"]').value;
+  const metragem = document.querySelector('input[placeholder="Ex: 90m²"]').value;
+  const quartos = document.querySelectorAll('input[type="number"]')[0].value;
+  const banheiros = document.querySelectorAll('input[type="number"]')[1].value;
+  const vagas = document.querySelectorAll('input[type="number"]')[2].value;
+  const valor = document.querySelector('input[placeholder="Ex: R$ 350.000"]').value;
+  const nome = document.querySelectorAll('input[type="text"]')[1].value;
+  const telefone = document.querySelectorAll('input[type="text"]')[2].value;
+  const obs = document.querySelector('textarea').value;
+
+  const msg = encodeURIComponent(
+    `*Solicitação de Avaliação - Sapê Imóveis*%0A%0A`+
+    `*Endereço:* ${endereco}%0A`+
+    `*Metragem:* ${metragem}%0A`+
+    `*Quartos:* ${quartos}%0A`+
+    `*Banheiros:* ${banheiros}%0A`+
+    `*Vagas:* ${vagas}%0A`+
+    `*Valor desejado:* ${valor}%0A%0A`+
+    `*Nome:* ${nome}%0A`+
+    `*Telefone:* ${telefone}%0A`+
+    `*Observações:* ${obs}`
+  );
+
+  const numero = '5531995402011'; // coloque aqui seu número com DDI e DDD
+  window.location.href = `https://wa.me/${numero}?text=${msg}`;
+}
+</script>
+</body>
+</html>
